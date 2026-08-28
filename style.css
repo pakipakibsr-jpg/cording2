@@ -1,0 +1,242 @@
+@charset "UTF-8";
+
+html,body{
+    margin:0;
+    padding: 0;
+	height: 100vh;
+	font-size: 14px;
+    font-weight: 300;
+}
+
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+               "Yu Gothic", "YuGothic",
+               "Meiryo",
+               sans-serif;
+}
+
+.wrapper {
+    width: 1280px;
+    margin: 0 auto;
+}
+/*ヘッダー部分*/
+header>.wrapper{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#logo{
+    width: 180px;
+    height: 21px;
+    padding-bottom: 29.5px;
+    padding-top: 29.5px;
+}
+
+/*ハンバーガーメニュー*/
+.menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: black;
+    z-index: 5;
+}
+
+.menu.active {
+    display: block;
+}
+
+.menu a {
+    color: white;
+}
+
+.menu ul {
+    margin: 0;
+    padding: 100px 0 0;
+    list-style: none;
+}
+
+.hamburger {
+    background: transparent;
+    border: none;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+}
+
+.hamburger span {
+    position: absolute;
+    left: 5px;
+    width: 30px;
+    height: 2px;
+    background:black;
+    transition: 0.3s;
+}
+
+.hamburger span:first-child {
+    top: 13px;
+}
+
+.hamburger span:last-child {
+    top: 25px;
+}
+
+.hamburger.active span {
+    background: white;
+}
+
+.hamburger.active span:first-child {
+    top: 19px;
+    transform: rotate(45deg);
+}
+
+.hamburger.active span:last-child {
+    top: 19px;
+    transform: rotate(-45deg);
+}
+
+/*プロダクト画像・文字設定↓*/
+.list-container {
+    display: grid;
+    grid-template-columns: repeat(4, 294.5px);
+    column-gap: 34px;
+    row-gap: 40.5px;
+    justify-content: center;
+}
+
+.list-container img {
+    width: 294.5px;
+    display: block;
+}
+
+.list-container a:hover img {
+    opacity: 0.6;
+}
+
+.list-container>p,.Frame1 li{
+    font-size: 12px;
+    font-weight: 300;
+}
+
+.View{
+    text-align: center;
+    padding-bottom: 121px;
+    
+}
+
+.View>a:link,.View>a:visited{
+    text-decoration: none;
+    color: black;
+}
+
+.number{
+    display: flex;
+    justify-content:center
+}
+
+/*フッター部分*/
+footer>div>ul{
+    display: flex;
+    list-style-type: none;
+}
+
+.Frame1 li{
+     margin-right:30px;
+}
+.Frame1 a:link,.Frame1>:visited{
+    text-decoration: none;
+    color: black;
+}
+footer .wrapper{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer .Copy{
+    font-size: 10px;
+}
+
+/*プロダクト詳細画面*/
+h2{
+    font-size: 14px;
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+
+.main_1{
+    padding-left: 7%;
+    padding-right: 15%;
+}
+
+.wrapper_1{
+    display: flex;
+    margin: 0 auto;
+}
+
+.wrapper_1 img{
+    width: 400px;
+    height: 400px;
+}
+
+.text_1{
+    width: 336px;
+    height: 384px;
+    margin-left: 64px;
+    margin-top: 0;
+}
+
+.back_bottum{
+    text-align: center;
+}
+
+/*COMPANYの画面*/
+.Com {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  width: 100%;
+  max-width: 600px;
+  margin: 0;
+}
+
+.Com dt,
+.Com dd {
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.Com dt {
+  font-weight: normal;
+}
+
+.Com dd {
+  padding-left: 60px;
+}
+
+/*-------スマホ表示--------*/
+@media screen and (max-width: 768px) {
+    .wrapper {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0 15px;
+    }
+    .Com {
+    grid-template-columns: 1fr;
+  }
+
+  .Com dt {
+    padding-bottom: 5px;
+    border-bottom: none;
+  }
+
+  .Com dd {
+    padding: 0 0 15px;
+  }
+}
